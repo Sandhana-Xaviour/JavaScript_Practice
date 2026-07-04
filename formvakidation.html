@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form</title>
+</head>
+<style>
+    body {
+        font-family: Arial, Helvetica, sans-serif;
+        background-color: #81c784;
+        padding: 20px;
+    }
+
+    h1 {
+        text-align: center;
+    }
+
+    .form {
+        background-color: #ffffff;
+        padding: 10px;
+        margin: auto;
+        max-width: 400px;
+        box-shadow: 5px 5px 15px 3px rgba(0, 0, 0, 0.4);
+        border-radius: 10px;
+        border-color: black;
+    }
+
+    .form-group {
+        display: flex;
+        flex-direction: column;
+        margin: 15px;
+
+    }
+
+    label {
+        margin-bottom: 1px;
+        font-weight: bold;
+        
+    }
+
+    input {
+        border-radius: 5px;
+        padding: 10px;
+        border: 1px solid rgb(54 99 4);
+    }
+
+    .form-buttons {
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+        margin: 19px;
+    }
+
+    input[type="submit"] {
+        background-color: blue;
+        color: #ffffff;
+        cursor: pointer;
+    }
+
+    input[type="reset"] {
+        background-color: red;
+        color: #ffffff;
+        cursor: pointer;
+    }
+
+    input::placeholder {
+        color: gray;
+    }
+
+    input[type="submit"]:hover {
+        background-color: rgb(137, 137, 173);
+    }
+
+    input[type="reset"]:hover {
+        background-color: rgb(97, 56, 56);
+    }
+
+    span {
+        color: red;
+        font-weight: bold;
+    }
+
+
+
+</style>
+<body>
+    
+</body>
+<h1>Application Form</h1>
+<form>
+    <div class="form">
+        <div class="form-group">
+            <label for="name">Name</label><span id="name-error"></span>
+        </div>
+        <div class="form-group">
+            <input type="text" id="name" name="name" placeholder="Enter your name">
+        </div>
+        <div class="form-group">
+            <label for="email">Email</label><span id="email-error"></span>
+        </div>
+        <div class="form-group">
+            <input type="email" id="email" name="email" placeholder="Enter your email">
+        </div>
+        <div class="form-group">
+            <label for="mobile">Mobile Number</label><span id="mobile-error"></span>
+        </div>
+        <div class="form-group">
+            <input type="tel" id="mobile" name="mobile" placeholder="Enter your mobile number">
+        </div>
+        <div class="form-group">
+            <label for="password">Password</label><span id="password-error"></span>
+        </div>
+        <div class="form-group">
+            <input type="password" id="password" name="password" placeholder="Enter your password">
+        </div>
+        <div class="form-group">
+            <label for="passwordConfirmation">Confirm Password</label><span id="passwordConfirmation-error"></span>
+        </div>
+        <div class="form-group">
+            <input type="password" id="passwordConfirmation" name="passwordConfirmation" placeholder="Re-enter ypur password">
+        </div>
+        <div class="form-buttons">
+            <input type="submit" value="submit" onclick="validation(event)" />
+            <input type="reset" value="reset" />
+        </div>
+        </div>
+
+    </div>
+</form>
+<script>
+    function validation(event){
+        event.preventDefault();
+        let name = document.getElementById("name").value.trim();
+        let email = document.getElementById("email").value.trim();
+        let mobile = document.getElementById("mobile").value.trim();
+        let password = document.getElementById("password").value.trim();
+        let passwordConfirmation = document.getElementById("passwordConfirmation").value.trim();
+
+        if (name == ""){
+            document.getElementById("name-error").innerText="Please Enter Your Name"
+        }
+        else {
+            document.getElementById("name-error").innerText="";
+        }
+
+        if (email == ""){
+            document.getElementById("email-error").innerText="Please Enter Your Email"
+        }
+        else {
+            document.getElementById("email-error").innerText="";
+        }
+
+        if (mobile == ""){
+            document.getElementById("mobile-error").innerText="Please Enter Your Mobile Number"
+        }
+        else {
+            document.getElementById("mobile-error").innerText="";
+        }
+
+        if (password == ""){
+            document.getElementById("password-error").innerText="Please Enter Correct Password"
+        }
+        else {
+            document.getElementById("password-error").innerText="";
+        }
+
+        if (passwordConfirmation == ""){
+            document.getElementById("passwordConfirmation-error").innerText="Please Re-enter The Password"
+        }
+        else {
+            document.getElementById("passwordConfirmation-error").innerText="";
+        }
+
+    }
+</script>
+</body>
+</html>
